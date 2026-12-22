@@ -1,5 +1,8 @@
-2026/12/22-00:12:42.867 b944 Creating DB C:\Users\User\Downloads\IKIRYO-ASCII-STARTUP\IKIRYO-ASCII-STARTUP\core\ascii-startup-wallpaper\.edge-profile\Default\EdgeCoupons/coupons_data.db since it was missing.
-2026/12/22-00:12:42.887 b944 Delete type=3 #1
-2026/12/22-00:12:42.965 95e0 Level-0 table #5: started
-2026/12/22-00:12:42.967 95e0 Level-0 table #5: 683273 bytes OK
-2026/12/22-00:12:42.968 95e0 Delete type=0 #3
+2026/12/22-02:04:05.121 8cbc Recovering log #4
+2026/12/22-02:04:05.121 8cbc Level-0 table #7: started
+2026/12/22-02:04:05.123 8cbc Level-0 table #7: 208 bytes OK
+2026/12/22-02:04:05.128 8cbc Delete type=0 #4
+2026/12/22-02:04:05.129 8cbc Delete type=3 #2
+2026/12/22-02:04:05.186 993c Level-0 table #10: started
+2026/12/22-02:04:05.187 993c Level-0 table #10: 683224 bytes OK
+2026/12/22-02:04:05.188 993c Delete type=0 #8

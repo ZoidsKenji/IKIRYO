@@ -1,5 +1,5 @@
-C:\Users\User\Downloads\IKIRYO-ASCII-STARTUP\IKIRYO-ASCII-STARTUP\core\src-tauri\target\release\build\erased-serde/321d1e702d4ead75\out\build_script_build.d: C:\Users\User\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\erased-serde-0.4.12\build.rs
+D:\IKIRYO-ASCII-STARTUP\IKIRYO-ASCII-STARTUP\core\src-tauri\target\release\build\erased-serde/321d1e702d4ead75\out\build_script_build.d: C:\Users\User\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\erased-serde-0.4.12\build.rs
 
-C:\Users\User\Downloads\IKIRYO-ASCII-STARTUP\IKIRYO-ASCII-STARTUP\core\src-tauri\target\release\build\erased-serde/321d1e702d4ead75\out\build_script_build.exe: C:\Users\User\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\erased-serde-0.4.12\build.rs
+D:\IKIRYO-ASCII-STARTUP\IKIRYO-ASCII-STARTUP\core\src-tauri\target\release\build\erased-serde/321d1e702d4ead75\out\build_script_build.exe: C:\Users\User\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\erased-serde-0.4.12\build.rs
 
 C:\Users\User\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\erased-serde-0.4.12\build.rs:

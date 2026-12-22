@@ -1,2 +1,5 @@
-2026/12/22-00:12:39.748 a180 Creating DB C:\Users\User\Downloads\IKIRYO-ASCII-STARTUP\IKIRYO-ASCII-STARTUP\core\ascii-startup-wallpaper\.edge-profile\Default\Sync Data\LevelDB since it was missing.
-2026/12/22-00:12:39.761 a180 Delete type=3 #1
+2026/12/22-02:04:02.001 993c Recovering log #3
+2026/12/22-02:04:02.002 993c Level-0 table #5: started
+2026/12/22-02:04:02.004 993c Level-0 table #5: 35285 bytes OK
+2026/12/22-02:04:02.007 993c Delete type=0 #3
+2026/12/22-02:04:02.007 993c Delete type=3 #2
