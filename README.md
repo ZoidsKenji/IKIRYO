@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="IKIRYO-ASCII-STARTUP/core/icon.png" width="250" alt="IKIRYO"/>
+<img src="IKIRYO-ASCII-STARTUP/core/icon.png" width="250" alt="IKIRYO"/>  
 
-<img src="IKIRYO-ASCII-STARTUP/core/logo.png" width="300" alt="いきりょう">
+<img src="IKIRYO-ASCII-STARTUP/core/logo.png" width="300" alt="いきりょう">  
 
 
 # IKIRYO//ASCII-STARTUP
@@ -35,7 +35,7 @@ Download the release, and run `IKIRYO-ASCII-STARTUP.exe` next to the `core` fold
 
 ## Usage
 
-Run the .exe, choose your options, then hold **APPLY**. Use **PREVIEW** to test.
+Run the .exe, choose your options, then hold **APPLY**. Use **PREVIEW** to test.  
 
 <img src="IKIRYO-ASCII-STARTUP/core/app.png" width="500">
 
