@@ -1,6 +1,6 @@
 # IKIRYO//ASCII-STARTUP
 
-![ASCII](core/ascii-art-2026-12-22-00-36-45.png)
+![ASCII](IKIRYO-ASCII-STARTUP/core/ascii-art-2026-12-22-00-36-45.png)
 
 > Cyberpunk-style ASCII startup and unlock animation for Windows.
 
