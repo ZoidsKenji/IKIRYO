@@ -1,0 +1,16 @@
+[package]
+name = "ascii-boot"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "ascii-boot"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+base64 = "0.22"

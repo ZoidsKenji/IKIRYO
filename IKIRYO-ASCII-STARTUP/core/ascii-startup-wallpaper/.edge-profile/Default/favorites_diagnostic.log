@@ -1,0 +1,42 @@
+2026-12-22 00:12:39.889: [INFO] CurrentProfilePath: C:\Users\User\Downloads\IKIRYO-ASCII-STARTUP\IKIRYO-ASCII-STARTUP\core\ascii-startup-wallpaper\.edge-profile\Default
+2026-12-22 00:12:39.889: [INFO] Profiles total count: 1
+2026-12-22 00:12:39.889: [INFO] Profile: name=設定檔 1 path=C:\Users\User\Downloads\IKIRYO-ASCII-STARTUP\IKIRYO-ASCII-STARTUP\core\ascii-startup-wallpaper\.edge-profile\Default lastActive=2026-12-22T00:12:39.862Z
+2026-12-22 00:12:39.889: [INFO] LastUsedProfileDir: C:\Users\User\Downloads\IKIRYO-ASCII-STARTUP\IKIRYO-ASCII-STARTUP\core\ascii-startup-wallpaper\.edge-profile\Default
+2026-12-22 00:12:39.889: [INFO] MostRecentlyActiveProfile: name=設定檔 1 path=C:\Users\User\Downloads\IKIRYO-ASCII-STARTUP\IKIRYO-ASCII-STARTUP\core\ascii-startup-wallpaper\.edge-profile\Default lastActive=2026-12-22T00:12:39.862Z
+2026-12-22 00:12:39.889: [INFO] OnDoneLoading sync enabled: 0
+2026-12-22 00:12:39.889: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-22 00:12:39.889: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-22 00:12:39.889: [INFO] BookmarksSnapshot Startup total=2 bar=2 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-22 00:12:39.891: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-12-22 00:12:40.552: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-12-22 00:12:40.553: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-12-22 00:12:40.554: [INFO] Primary account changed.
+2026-12-22 00:12:40.554: [INFO] OnPrimaryAccountChanged PrimaryAccountChangeEvent::Type::kSet
+2026-12-22 00:12:40.563: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-12-22 00:12:41.402: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-12-22 00:12:41.402: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-12-22 00:12:41.403: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-12-22 00:12:41.406: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-12-22 00:12:41.406: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-12-22 00:12:41.406: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-12-22 00:12:41.406: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 5
+2026-12-22 00:12:41.407: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 5
+2026-12-22 00:12:41.683: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 5
+2026-12-22 00:12:41.685: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 5
+2026-12-22 00:12:41.718: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 5
+2026-12-22 00:12:41.719: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 5
+2026-12-22 00:12:41.719: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 5
+2026-12-22 00:12:43.298: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 5
+2026-12-22 00:12:43.299: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 5
+2026-12-22 00:12:47.088: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 5
+2026-12-22 00:12:47.089: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 5
+2026-12-22 00:12:53.041: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 5
+2026-12-22 00:12:53.048: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 5
+2026-12-22 00:12:53.048: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 5
+2026-12-22 00:12:54.021: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 5
+2026-12-22 00:13:00.875: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 5
+2026-12-22 00:13:00.876: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 6
+2026-12-22 00:13:00.878: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 6
+2026-12-22 00:13:01.982: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 6
+2026-12-22 00:13:01.982: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 6
+2026-12-22 00:13:02.193: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 6
