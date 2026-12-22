@@ -1,1 +1,0 @@
-window.BOOT_READY=true;window.BOOT_LINES=["[    0.000000] Booting system ...","[  OK  ] Started kernel.","[  OK  ] Started display driver.","[  OK  ] Started audio.","[  OK  ] Started network.","[  OK  ] Started user profile.","[  OK  ] Started desktop shell.","[  OK  ] Started startup apps."];

@@ -9,7 +9,7 @@
 
 </div>
 
-IKIRYO is an app for cyberpunk-style + ASCII startup and unlock animation for Windows, with auto-detected brand and wallpaper, terminal boot sequence, ASCII rain, and custom ascii style boot screen.
+IKIRYO is a cyberpunk-style ASCII sign-in / unlock animation for Windows, with auto-detected brand and wallpaper, a terminal boot sequence, ASCII rain, and a custom ASCII boot screen.
 
 
 
@@ -18,7 +18,7 @@ IKIRYO is an app for cyberpunk-style + ASCII startup and unlock animation for Wi
 
 ## Features
 
-- ASCII style startup / boot screen
+- ASCII style sign-in / boot screen
 - cyberpunk-style boot loading terminal text
 - Custom image for boot screen
 - Auto-detected brand and wallpaper
@@ -44,13 +44,23 @@ Run the .exe, choose your options, then hold **APPLY**. Use **PREVIEW** to test.
 | Option | Description |
 | --- | --- |
 | Custom boot screen | Choose an image as boot screen |
+| IKIRYO BOOT | Show IKIRYO after the brand logo |
 | Rain | ASCII rain density |
 | Size | Startup image size |
-| STARTUP | Play on startup |
-| HOME | Play on unlock |
+| BOOTUP | Play when signing in after power-on |
+| UNLOCK | Play on manual sign-in and unlock |
+| SKIP BRAND | Skip the brand logo in the animation |
 | Terminal colour | Change terminal text colour |
 
+> **Note:** This is a post-login animation, not a true boot animation. It plays
+> after Windows sign-in (and on unlock), so the firmware logo and Windows
+> loading spinner still appear first. NOT during UEFI boot.
+
 ## Changelog
+
+### v1.0.1
+
+Code cleanup. Removed build and local files from the repo.
 
 ### v1.0.0
 
@@ -62,4 +72,4 @@ Development builds.
 
 ## Support
 
-[Github Sponsor](https://github.com/sponsors/ZoidsKenji)
+[GitHub Sponsor](https://github.com/sponsors/ZoidsKenji)

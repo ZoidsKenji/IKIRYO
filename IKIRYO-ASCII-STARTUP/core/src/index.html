@@ -7,7 +7,7 @@ body{background:#000;color:#6ee7ff;font-family:Consolas,monospace;margin:0;paddi
 .panel{border:1px solid #ff2a9d;box-shadow:0 0 18px rgba(255,42,157,.55),inset 0 0 24px rgba(255,42,157,.12);background:rgba(0,0,0,.65);padding:16px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
 #side{width:140px;display:flex;flex-direction:column;gap:8px}
 #main{flex:1;display:flex;flex-direction:column;min-width:0}
-.tabpage{flex:1;overflow-y:auto;scrollbar-color:#ff2a9d #141338} /* every tab same height as HOME (the largest) */
+.tabpage{flex:1;overflow-y:auto;scrollbar-color:#ff2a9d #141338} /* every tab same hieght as HOME (the largest) */
 h1{color:#ff2a9d;letter-spacing:4px;text-shadow:0 0 10px #ff2a9d;margin:0 0 6px;font-size:26px}
 button,.filebtn{background:#000;color:#fff;border:1px solid #ff2a9d;font-family:monospace;padding:9px 14px;margin:6px 4px;cursor:pointer;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%);display:inline-block}
 button:hover,.filebtn:hover{background:#ff2a9d;box-shadow:0 0 14px #ff2a9d}
@@ -120,7 +120,7 @@ a.link{color:#6ee7ff}
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀<span style="color:#4a5d8a">⠈</span><span style="color:#4f618f">⠉</span><span style="color:#566695">⠉</span><span style="color:#5d6d9e">⠉</span><span style="color:#6677a8">⠉</span><span style="color:#6e81b4">⠉</span><span style="color:#899fcc">⠛</span><span style="color:#9db6dc">⠛</span><span style="color:#a2bbe2">⠛</span><span style="color:#a3bde3">⠛</span><span style="color:#a2bce4">⠛</span><span style="color:#9eb7df">⠛</span><span style="color:#98b0d8">⠛</span><span style="color:#899cc5">⠛</span><span style="color:#7585b0">⠉</span><span style="color:#6772a0">⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</span>
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 </pre>
-    <div class="winbar"><button id="min" title="Minimise">_</button><button id="close" title="Close">X</button></div>
+    <div class="winbar" data-tauri-drag-region><button id="min" title="Minimise">_</button><button id="close" title="Close">X</button></div>
 
     <div class="tabpage" id="tab-home">
       <div style="display:flex;align-items:center;gap:12px"><h1>IKIRYO//ASCII-STARTUP</h1></div><div style="color:#B9C8E8;font-size:12px;margin-bottom:8px">ASCII startup &amp; home screen animation — customise, preview, hold APPLY.</div>
@@ -130,10 +130,10 @@ a.link{color:#6ee7ff}
       <div class="row">[ HOME SCREEN ]
         <label class="filebtn">ADD IMAGE<input type="file" id="wall" accept="image/*" hidden></label>
         <span class="fname" id="wallname">auto-detected wallpaper</span></div>
-      <div style="height:10px"></div><div class="sect">MODE//</div><div class="row">[ MODE ]
-        <label class="tog"><input type="checkbox" id="startup" checked> STARTUP</label>
-        <label class="tog"><input type="checkbox" id="unlock" checked> HOME</label></div>
-      <div style="height:10px"></div><label class="tog"><input type="checkbox" id="ikiryoBoot" checked> IKIRYO BOOT</label><div class="sect">EFFECTS//</div><div class="row">[ TERMINAL TEXT COLOUR ] <input type="color" id="termcolor" value="#505050"></div><div class="row">[ ASCII RAIN DENSITY ]
+      <div style="height:10px"></div><div class="sect">OPTIONS//</div><div class="row">[ PLAY ON ]
+        <label class="tog"><input type="checkbox" id="startup" checked> BOOTUP</label>
+        <label class="tog"><input type="checkbox" id="unlock" checked> UNLOCK</label></div>
+      <div style="height:10px"></div><div class="row">[ ANIMATION ] <label class="tog"><input type="checkbox" id="ikiryoBoot" checked> IKIRYO BOOT</label> <label class="tog"><input type="checkbox" id="skipBrand"> SKIP BRAND</label></div><div class="sect">EFFECTS//</div><div class="row">[ TERMINAL TEXT COLOUR ] <input type="color" id="termcolor" value="#505050"></div><div class="row">[ ASCII RAIN DENSITY ]
         <span class="pill" id="pill"><span class="glide" id="glide"></span><button data-v="low">LOW</button><button data-v="mid">MID</button><button data-v="high">HIGH</button></span></div>
       <div style="height:10px"></div><div class="sect">SCALE//</div><div class="row">[ STARTUP IMAGE SIZE ]
         <button class="pm" id="szminus">-</button><input type="range" id="logosize" min="40" max="100" step="1" value="100"><button class="pm" id="szplus">+</button>
@@ -151,7 +151,7 @@ a.link{color:#6ee7ff}
 
     <div class="tabpage" id="tab-uninstall" style="display:none">
       <h1>UNINSTALL</h1>
-      <div class="row">Removes the STARTUP and HOME scheduled tasks. Your files stay.</div>
+      <div class="row">Removes the BOOTUP and UNLOCK scheduled tasks. Your files stay.</div>
       <button id="uninstall" class="hold"><span class="fill" id="ubar"></span><span class="lbl">[ HOLD TO UNINSTALL ]</span></button><div class="pbar"><div id="ubar2"></div></div>
       <pre id="ulog" style="color:#B9C8E8;white-space:pre-wrap"></pre>
     </div>
@@ -201,13 +201,13 @@ $('szplus').onclick=()=>{ls.value=Math.min(100,+ls.value+1);ls.dispatchEvent(new
 
 // persist settings in the app
 function save(){try{localStorage.setItem('ascii-boot',JSON.stringify({
-  startup:$('startup').checked,unlock:$('unlock').checked,ikiryoBoot:$('ikiryoBoot').checked,rain,size:+ls.value,termcolor:$('termcolor').value}));}catch(e){}}
+  startup:$('startup').checked,unlock:$('unlock').checked,ikiryoBoot:$('ikiryoBoot').checked,skipBrand:$('skipBrand').checked,rain,size:+ls.value,termcolor:$('termcolor').value}));}catch(e){}}
 function load(){try{const s=JSON.parse(localStorage.getItem('ascii-boot')||'null');if(!s)return;
-  $('startup').checked=!!s.startup;$('unlock').checked=!!s.unlock;$('ikiryoBoot').checked=s.ikiryoBoot!==false;
+  $('startup').checked=!!s.startup;$('unlock').checked=!!s.unlock;$('ikiryoBoot').checked=s.ikiryoBoot!==false;$('skipBrand').checked=!!s.skipBrand;
   if(['low','mid','high'].includes(s.rain))rain=s.rain;
   if(s.size)ls.value=s.size;
   if(/^#[0-9a-f]{6}$/i.test(s.termcolor||''))$('termcolor').value=(s.termcolor.toLowerCase()==='#ff2a6d'?'#ff2a9d':s.termcolor);}catch(e){}}
-['startup','unlock','ikiryoBoot','termcolor'].forEach(id=>$(id).onchange=save);
+['startup','unlock','ikiryoBoot','skipBrand','termcolor'].forEach(id=>$(id).onchange=save);
 load();showSize();requestAnimationFrame(moveGlide);
 
 // hold-to-confirm with fill inside the button
@@ -222,7 +222,7 @@ function hold(btn,fill,bar,done){
 }
 hold($('apply'),$('bar'),$('bar2'),async()=>{
   log('[....] Applying...');
-  const settings={startup:$('startup').checked,unlock:$('unlock').checked,ikiryoBoot:$('ikiryoBoot').checked,
+  const settings={startup:$('startup').checked,unlock:$('unlock').checked,ikiryoBoot:$('ikiryoBoot').checked,skipBrand:$('skipBrand').checked,
     rainDensity:rain,logoSize:+ls.value,terminalColor:$('termcolor').value,logoData,wallData};
   try{
     if(!hasTauri())throw new Error('open IKIRYO-ASCII-STARTUP.exe to apply (browser preview cannot run PowerShell)');
