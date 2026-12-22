@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="IKIRYO-ASCII-STARTUP/core/icon.png" width="250" alt="IKIRYO"/>  
+<img src="IKIRYO-ASCII-STARTUP/core/icon.png" width="250" alt="IKIRYO"/><br>
 
 <img src="IKIRYO-ASCII-STARTUP/core/logo.png" width="300" alt="いきりょう">  
 
