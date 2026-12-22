@@ -21,3 +21,6 @@ rustc-ice-*.txt
 **/brand.js
 **/progress.js
 **/.edge-profile/
+
+core/ascii-startup-wallpaper/cache/*
+!core/ascii-startup-wallpaper/cache/.gitkeep

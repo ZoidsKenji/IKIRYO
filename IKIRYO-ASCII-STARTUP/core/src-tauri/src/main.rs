@@ -165,44 +165,53 @@ fn open_url(url: String) -> Result<(), String> {
     Ok(())
 }
 
+fn log_error(msg: &str) {
+    if let Ok(exe) = std::env::current_exe() {
+        if let Some(dir) = exe.parent() {
+            let _ = std::fs::write(dir.join("anim-error.log"), msg);
+        }
+    }
+}
+
+fn start_animation(app: &tauri::App, mode: &str, preview: bool) -> Result<(), String> {
+    let dir = anim_dir()?;
+    let path = dir.join("index.html");
+    let full = path.to_string_lossy().into_owned();
+    let clean = full.strip_prefix(r"\\?\").unwrap_or(&full);
+    let mut u = url::Url::from_file_path(clean).map_err(|_| format!("bad path: {clean}"))?;
+    u.set_query(Some(&format!("mode={mode}{}", if preview { "&preview=1" } else { "" })));
+    tauri::WebviewWindowBuilder::new(app, "anim", tauri::WebviewUrl::External(u))
+        .title("IKIRYO-ANIMATION")
+        .fullscreen(true)
+        .decorations(false)
+        .always_on_top(true)
+        .skip_taskbar(true)
+        .background_color(tauri::window::Color(0, 0, 0, 255))
+        .visible(true)
+        .focused(true)
+        .build()
+        .map_err(|e| e.to_string())?;
+    Ok(())
+}
+
 fn main() {
-    // --play startup|unlock [--preview]: the app itself plays the
-    // animation fullscreen (WebView2), no Edge cold start at logon.
     let args: Vec<String> = std::env::args().collect();
     let play_mode = args.windows(2).find(|w| w[0] == "--play").map(|w| w[1].clone());
     let preview_flag = args.iter().any(|a| a == "--preview");
+
     tauri::Builder::default()
         .setup(move |app| {
-            if let Some(mode) = &play_mode {
-                use tauri::Manager;
-                let dir = anim_dir()?;
-                let path = dir.join("index.html");
-                // canonicalize() gives a \\?\ prefix on Windows;
-                // strip it or the file URL is invalid.
-                let raw = path.to_string_lossy();
-                let raw = raw.strip_prefix(r"\\?\").unwrap_or(&raw);
-                let mut url = format!(
-                    "file:///{}?mode={}",
-                    raw.replace('\\', "/").replace(' ', "%20"),
-                    mode
-                );
-                if preview_flag { url.push_str("&preview=1"); }
-                tauri::WebviewWindowBuilder::new(
-                    app,
-                    "anim",
-                    tauri::WebviewUrl::External(url.parse().map_err(|e| format!("{e}"))?),
-                )
-                .title("IKIRYO-ANIMATION")
-                .fullscreen(true)
-                .decorations(false)
-                .always_on_top(true)
-                .skip_taskbar(true)
-                .background_color(tauri::window::Color(0, 0, 0, 255))
-                .visible(true)
-                .focused(true)
-                .build()?;
-                if let Some(main) = app.get_webview_window("main") {
-                    let _ = main.hide();
+            use tauri::Manager;
+            match &play_mode {
+                Some(mode) => {
+                    if let Err(e) = start_animation(app, mode, preview_flag) {
+                        log_error(&e);
+                    }
+                }
+                None => {
+                    if let Some(main) = app.get_webview_window("main") {
+                        let _ = main.show();
+                    }
                 }
             }
             Ok(())

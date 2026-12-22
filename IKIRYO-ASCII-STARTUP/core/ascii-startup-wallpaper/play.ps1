@@ -102,6 +102,34 @@ try {
   }
 } catch {}
 
+# A file:// page cannot read image pixels (canvas taint), so the ASCII
+# builds were blank or dark. Data: URIs are readable, so write them out.
+function Write-DataJs($file, $name, $outFile) {
+  Add-Type -AssemblyName System.Drawing
+  $img = [System.Drawing.Image]::FromFile($file)
+  $scale = [Math]::Min(1.0, 1920.0 / $img.Width)
+  $w = [int]($img.Width * $scale); $h = [int]($img.Height * $scale)
+  $bmp = New-Object System.Drawing.Bitmap $w, $h
+  $g = [System.Drawing.Graphics]::FromImage($bmp)
+  $g.DrawImage($img, 0, 0, $w, $h)
+  $ms = New-Object System.IO.MemoryStream
+  $bmp.Save($ms, [System.Drawing.Imaging.ImageFormat]::Jpeg)
+  $g.Dispose(); $bmp.Dispose(); $img.Dispose()
+  $b64 = [Convert]::ToBase64String($ms.ToArray())
+  Set-Content $outFile ("window.$name='data:image/jpeg;base64,$b64';") -Encoding ASCII
+}
+$wallJpg = Join-Path $cache 'wallpaper.jpg'
+if (Test-Path $wallJpg) { try { Write-DataJs $wallJpg 'WALL_DATA' (Join-Path $cache 'wallpaper.js') } catch {} }
+
+$logosJs = Join-Path $cache 'logos.js'
+if (-not (Test-Path $logosJs)) {
+  $parts = Get-ChildItem (Join-Path $dir 'logos') -File | ForEach-Object {
+    $mime = if ($_.Extension -eq '.svg') { 'image/svg+xml' } else { 'image/png' }
+    '"{0}":"data:{1};base64,{2}"' -f $_.BaseName, $mime, [Convert]::ToBase64String([IO.File]::ReadAllBytes($_.FullName))
+  }
+  Set-Content $logosJs ('window.LOGOS={' + ($parts -join ',') + '};') -Encoding ASCII
+}
+
 # Detect brand from the system (manufacturer + model, so gaming lines
 # like ROG / Predator / Alienware are caught too).
 # Cached after the first run: hardware does not change, and the CIM
@@ -156,6 +184,18 @@ public static class IkiryoWin {
       return true;
     }, IntPtr.Zero);
   }
+  [DllImport("user32.dll", CharSet=CharSet.Unicode)] static extern int GetClassName(IntPtr h, System.Text.StringBuilder s, int n);
+  public static void MinimizeOthers(int animPid) {
+    EnumWindows((h, l) => {
+      uint pid; GetWindowThreadProcessId(h, out pid);
+      if ((int)pid == animPid || !IsWindowVisible(h)) return true;
+      var c = new System.Text.StringBuilder(64); GetClassName(h, c, 64);
+      var cls = c.ToString();
+      if (cls == "Shell_TrayWnd" || cls == "Shell_SecondaryTrayWnd" || cls == "Progman" || cls == "WorkerW") return true;
+      ShowWindow(h, 6); // SW_MINIMIZE
+      return true;
+    }, IntPtr.Zero);
+  }
 }
 '@
 
@@ -185,7 +225,7 @@ if ($Mode -eq 'unlock') {
   }
   # Minimise apps as the animation closes, so the wallpaper
   # reveal lands on a clean desktop instead of the tabs.
-  try { (New-Object -ComObject Shell.Application).MinimizeAll() } catch {}
+  try { [IkiryoWin]::MinimizeOthers([int]$p.Id) } catch {}
   if (-not $p.HasExited) { Stop-Animation $p }
   Restore-Toasts
   exit
@@ -241,6 +281,6 @@ while ((Get-Date) -lt $closeAt -and -not $p.HasExited) {
 }
 # Minimise apps as the animation closes, so the wallpaper
   # reveal lands on a clean desktop instead of the tabs.
-  try { (New-Object -ComObject Shell.Application).MinimizeAll() } catch {}
+  try { [IkiryoWin]::MinimizeOthers([int]$p.Id) } catch {}
   if (-not $p.HasExited) { Stop-Animation $p }
 Restore-Toasts

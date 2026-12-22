@@ -14,3 +14,4 @@ tauri-build = { version = "2", features = [] }
 tauri = { version = "2", features = [] }
 serde = { version = "1", features = ["derive"] }
 base64 = "0.22"
+url = "2"

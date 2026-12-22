@@ -17,6 +17,10 @@ canvas{position:fixed;inset:0}
 // once play.ps1 reports ready, with a hard cap so it can never trap you.
 const img=document.getElementById('img'),cv=document.getElementById('c'),ctx=cv.getContext('2d');
 const boot=document.getElementById('boot');
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=()=>{s.remove();res();};s.onerror=()=>{s.remove();rej();};document.head.appendChild(s);});}
+function terminal2Lines(){return window.BOOT_READY
+ ?['[  OK  ] Started desktop shell.','[  OK  ] Started startup apps.','[  OK  ] Loaded wallpaper.','[  OK  ] Reached target graphical interface.']
+ :['[  OK  ] Started desktop shell.','[ .... ] Starting startup apps ...','[ .... ] Loading wallpaper ...'];}
 const chars='ilIftLkKNHWM%@&8B';
 const GLYPHS='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
 const glyphFor=(x,y)=>GLYPHS[(x*7+y*13)%GLYPHS.length]; // same character built and falling
@@ -219,7 +223,7 @@ function loadBrand(){if(PREVIEW&&!PARAMS.get('mode')){loadPreviewLogo('ikiryo');
      if(n)brandColor=`rgb(${sr/n|0},${sg/n|0},${sb/n|0})`; // rain = logo colour
      else brandColor='#f5f5f7';};
    li.onerror=()=>{if(li.src.endsWith('.svg')){li.onerror=null;brandName='IKIRYO';brandColor='#ff2a9d';window.__defaultLogo=true;li.src=DEFAULT_LOGO;}else li.src='logos/'+slug+'.svg';};
-   li.src='logos/'+slug+'.png';brandResolved();};
+   li.src=(window.LOGOS&&window.LOGOS[slug])||'logos/'+slug+'.png';brandResolved();};
  s.onerror=()=>{if(true){brandName='IKIRYO';brandColor='#ff2a9d';
    logoMask=null;const li=new Image(); // never build without image
    li.onload=()=>{if(window.__ikiryoStarted)return;logoImg=li;const o=document.createElement('canvas');
@@ -231,7 +235,7 @@ function loadBrand(){if(PREVIEW&&!PARAMS.get('mode')){loadPreviewLogo('ikiryo');
      logoMask=m;}catch(e){}};
    li.src=DEFAULT_LOGO;brandResolved();}};
  document.head.appendChild(s);}
-(function(){if(PREVIEW)return;const bi=new Image();bi.onload=()=>{window.__bootFull=true;logoImg=bi;const o=document.createElement('canvas');o.width=MASK_W;o.height=MASK_H;const x=o.getContext('2d');x.drawImage(bi,0,0,MASK_W,MASK_H);try{const d=x.getImageData(0,0,MASK_W,MASK_H).data,m=[];logoColors=[];for(let i=0;i<MASK_W*MASK_H;i++){const r=d[i*4],g=d[i*4+1],b=d[i*4+2];m.push((r+g+b)>24?1:0);logoColors.push(`rgb(${r},${g},${b})`);}logoMask=m;}catch(e){}};bi.onerror=()=>{const ci=new Image();ci.onload=()=>{window.__bootFull=false;logoImg=ci;};ci.src='cache/custom-logo.png';};bi.src='boot.jpg';})();
+(function(){if(PREVIEW)return;const bi=new Image();bi.onload=()=>{window.__bootFull=true;logoImg=bi;const o=document.createElement('canvas');o.width=MASK_W;o.height=MASK_H;const x=o.getContext('2d');x.drawImage(bi,0,0,MASK_W,MASK_H);try{const d=x.getImageData(0,0,MASK_W,MASK_H).data,m=[];logoColors=[];for(let i=0;i<MASK_W*MASK_H;i++){const r=d[i*4],g=d[i*4+1],b=d[i*4+2];m.push((r+g+b)>24?1:0);logoColors.push(`rgb(${r},${g},${b})`);}logoMask=m;}catch(e){}};bi.onerror=()=>{const ci=new Image();ci.onload=()=>{window.__bootFull=false;logoImg=ci;};ci.src='cache/custom-logo.png';};bi.src=DEFAULT_LOGO;})();
 function drawLogo(prog){
   if(!logoMask)return; // never build a logo without its image
   ctx.fillStyle='rgba(0,0,0,0.12)';ctx.fillRect(0,0,cv.width,cv.height);
@@ -309,11 +313,12 @@ if(MODE==='startup')setInterval(()=>{const s=document.createElement('script');
 // if prep dies. Looping preview / live start at once.
 let __visible=MODE==='live'||(PREVIEW&&!PARAMS.get('mode'));
 function onVisible(){
-  loadBrand();
-  const prev=img.src;
-  img.onload=()=>{srcImg=img;try{build()}catch(e){}start()};
-  img.onerror=()=>{img.onerror=null;img.src=prev;};
-  img.src='cache/wallpaper.jpg?t='+Date.now();
+  Promise.allSettled([loadScript('cache/logos.js?t='+Date.now()),loadScript('cache/wallpaper.js?t='+Date.now())]).then(()=>{
+    loadBrand();
+    img.onload=()=>{srcImg=img;try{build()}catch(e){}start()};
+    img.onerror=()=>{img.onerror=null;img.src='cache/wallpaper.jpg';};
+    img.src=window.WALL_DATA||'cache/wallpaper.jpg';
+  });
 }
 if(__visible){__brandReady=true;if(PREVIEW&&!PARAMS.get('mode'))loadBrand();}
 else{const __visPoll=setInterval(()=>{const s=document.createElement('script');
@@ -338,8 +343,7 @@ function frame(now){
     boot.style.transform=`translateY(${Math.min(0,viewH-total)}px)`;boot.style.opacity=1;
   }else if(waiting){boot.style.transform='';boot.style.opacity=1;
     ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);
-    const lines=bootLines&&bootLines.length?bootLines:fallbackLines;
-    boot.textContent=lines.map(l=>l.replace('[ .... ] Starting','[  OK  ] Started')).join('\n')+'\n[  OK  ] Reached target graphical interface.'
+    boot.textContent=terminal2Lines().join('\n')
       +'\n'.repeat(t<T2_START+1.0?1:1+Math.floor((t-(T2_START+1.0))/0.5*90))+(Math.floor(elapsed*2)%2?'_':' ');
     const lh2=19,total2=(boot.textContent.split('\n').length)*lh2;
     boot.style.transform=`translateY(${Math.min(0,innerHeight-40-total2)}px)`;
