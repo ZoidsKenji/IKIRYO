@@ -1,12 +1,26 @@
+<div align="center">
+
+<img src="IKIRYO-ASCII-STARTUP/core/icon.png" width="250" alt="IKIRYO"/>
+
+<img src="IKIRYO-ASCII-STARTUP/core/logo.png" width="300" alt="いきりょう">
+
+
 # IKIRYO//ASCII-STARTUP
 
-![ASCII](IKIRYO-ASCII-STARTUP/core/ascii-art-2026-12-22-00-36-45.png)
+</div>
 
-> Cyberpunk-style ASCII startup and unlock animation for Windows.
+IKIRYO is an app for cyberpunk-style + ASCII startup and unlock animation for Windows, with auto-detected brand and wallpaper, terminal boot sequence, ASCII rain, and custom ascii style boot screen.
+
+
+
+
+---
 
 ## Features
 
 - ASCII style startup / boot screen
+- cyberpunk-style boot loading terminal text
+- Custom image for boot screen
 - Auto-detected brand and wallpaper
 - ASCII rain, terminal colour and image size controls
 
@@ -17,22 +31,24 @@
 
 ## Installation
 
-Download the release, and keep `IKIRYO-ASCII-STARTUP.exe` next to the `core` folder.
+Download the release, and run `IKIRYO-ASCII-STARTUP.exe` next to the `core` folder.
 
 ## Usage
 
 Run the .exe, choose your options, then hold **APPLY**. Use **PREVIEW** to test.
 
+<img src="IKIRYO-ASCII-STARTUP/core/app.png" width="500">
+
 ## Configuration
 
-| Option | Default | Description |
-| --- | --- | --- |
-| IKIRYO BOOT | On | Show IKIRYO after brand |
-| Rain | Mid | ASCII rain density |
-| Size | 100% | Startup image size |
-| STARTUP | On | Play on startup |
-| HOME | On | Play on unlock |
-| Terminal colour | #505050 | Terminal text colour |
+| Option | Description |
+| --- | --- |
+| Custom boot screen | Choose an image as boot screen |
+| Rain | ASCII rain density |
+| Size | Startup image size |
+| STARTUP | Play on startup |
+| HOME | Play on unlock |
+| Terminal colour | Change terminal text colour |
 
 ## Changelog
 
