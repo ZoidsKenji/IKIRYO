@@ -9,9 +9,11 @@
 
 </div>
 
-IKIRYO is a cyberpunk-style ASCII sign-in / unlock animation for Windows, with auto-detected brand and wallpaper, a terminal boot sequence, ASCII rain, and a custom ASCII boot screen.
+IKIRYO is a cyberpunk-style ASCII sign-in / unlock animation for Windows, with auto-detected brand and wallpaper, a terminal boot sequence, ASCII rain, and a custom ASCII boot screen.  
 
-
+> **Note:** This is a post-login animation, not a true boot animation. It plays
+> after Windows sign-in (and on unlock), so the firmware logo and Windows
+> loading spinner still appear first. NOT during UEFI boot.
 
 
 ---
@@ -52,9 +54,7 @@ Run the .exe, choose your options, then hold **APPLY**. Use **PREVIEW** to test.
 | SKIP BRAND | Skip the brand logo in the animation |
 | Terminal colour | Change terminal text colour |
 
-> **Note:** This is a post-login animation, not a true boot animation. It plays
-> after Windows sign-in (and on unlock), so the firmware logo and Windows
-> loading spinner still appear first. NOT during UEFI boot.
+
 
 ## Changelog
 
