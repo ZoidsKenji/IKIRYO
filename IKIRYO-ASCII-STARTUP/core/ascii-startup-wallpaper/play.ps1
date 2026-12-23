@@ -8,10 +8,11 @@ $dir = $PSScriptRoot; if ($dir[2] -eq '?') { $dir = $dir.Substring(4) }
 $cache = Join-Path $dir 'cache'
 New-Item -ItemType Directory -Force $cache | Out-Null
 $logFile = Join-Path $cache 'timing.log'
-function Log-Time($what) {
+function LogTime($what)
+{
   try { Add-Content $logFile ("{0:HH:mm:ss.fff} {1}" -f (Get-Date), $what) } catch {}
 }
-Log-Time "play.ps1 started ($Mode)"
+LogTime "Play.ps1 started ($Mode)"
 
 # Toggle off means do not play, even if an old scheduled task fires.
 # Preview always plays.
@@ -23,7 +24,7 @@ if (-not $Preview) {
     $booted = [Environment]::TickCount64 -lt 300000
     $key = if ($Mode -eq 'startup' -and $booted) { 'startup' } else { 'home' }
     if ($cfg -match ('"' + $key + '"\s*:\s*false')) {
-      Log-Time "$Mode toggle off ($key), exiting"
+      LogTime "$Mode toggle off ($key), exiting"
       exit 0
     }
   } catch {}
@@ -45,10 +46,10 @@ Remove-Item (Join-Path $cache 'visible.js') -ErrorAction SilentlyContinue
 $started = Get-Date
 $playArgs = @('--play', $Mode)
 if ($Preview) { $playArgs += '--preview' }
-if (-not $exe) { Log-Time 'exe not found, exiting'; exit 1 }
+if (-not $exe) { LogTime 'exe not found, exiting'; exit 1 }
 $p = Start-Process $exe -ArgumentList $playArgs -PassThru
 $script:animProc = $p
-Log-Time 'app window launched'
+LogTime 'app window launched'
 
 # No toast notifications over the animation; restored at the end.
 $toastKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\PushNotifications'
@@ -57,7 +58,8 @@ try {
   $toastOld = (Get-ItemProperty $toastKey -Name ToastEnabled -ErrorAction SilentlyContinue).ToastEnabled
   Set-ItemProperty $toastKey -Name ToastEnabled -Value 0 -ErrorAction SilentlyContinue
 } catch {}
-function Restore-Toasts {
+function RestoreToasts
+{
   try {
     if ($null -eq $toastOld) { Remove-ItemProperty $toastKey -Name ToastEnabled -ErrorAction SilentlyContinue }
     else { Set-ItemProperty $toastKey -Name ToastEnabled -Value $toastOld -ErrorAction SilentlyContinue }
@@ -69,7 +71,8 @@ function Restore-Toasts {
 # dialog is still there underneath, waiting, once the animation ends.
 # (UAC prompts use the secure desktop and cannot be covered.)
 
-function Keep-AnimationOnTop {
+function KeepAnimationOnTop
+{
   try {
     if ($script:animProc -and -not $script:animProc.HasExited) {
       [IkiryoWin]::KeepOnTop(@([int]$script:animProc.Id))
@@ -77,13 +80,14 @@ function Keep-AnimationOnTop {
   } catch {}
 }
 
-function Stop-Animation($proc) {
+function StopAnimation($proc)
+{
   if ($proc -and -not $proc.HasExited) {
     Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue
   }
 }
 
-# Auto-detect the current Windows wallpaper; nothing to pick by hand, seperate from the custom image.
+# Auto-detect the current Windows wallpaper, seperate from the custom image; nothing to pick by hand.
 # Registry path first, then the transcoded copy Windows actually renders
 # (covers slideshow / solid-colour setups where the registry is empty).
 try {
@@ -104,7 +108,8 @@ try {
 
 # A file:// page cannot read image pixels (canvas taint), so the ASCII
 # builds were blank or dark. Data: URIs are readable, so write them out.
-function Write-DataJs($file, $name, $outFile) {
+function WriteDataJs($file, $name, $outFile)
+{
   Add-Type -AssemblyName System.Drawing
   $img = [System.Drawing.Image]::FromFile($file)
   $scale = [Math]::Min(1.0, 1920.0 / $img.Width)
@@ -119,7 +124,7 @@ function Write-DataJs($file, $name, $outFile) {
   Set-Content $outFile ("window.$name='data:image/jpeg;base64,$b64';") -Encoding ASCII
 }
 $wallJpg = Join-Path $cache 'wallpaper.jpg'
-if (Test-Path $wallJpg) { try { Write-DataJs $wallJpg 'WALL_DATA' (Join-Path $cache 'wallpaper.js') } catch {} }
+if (Test-Path $wallJpg) { try { WriteDataJs $wallJpg 'WALL_DATA' (Join-Path $cache 'wallpaper.js') } catch {} }
 
 $logosJs = Join-Path $cache 'logos.js'
 if (-not (Test-Path $logosJs)) {
@@ -151,7 +156,7 @@ if ($Mode -in 'startup','unlock') {
 # Prep done: release the animation inside the black window.
 $released = Get-Date
 Set-Content (Join-Path $cache 'visible.js') 'window.__VISIBLE=true;'
-Log-Time 'animation released'
+LogTime 'animation released'
 
 # Compiled only now the animation is released: Add-Type takes
 # seconds and must not delay the window appearing.
@@ -249,7 +254,7 @@ while ((Get-Date) -lt $deadline -and -not $p.HasExited) {
   $js = "window.BOOT_READY=$readyJs;window.BOOT_LINES=" + ($lines | ConvertTo-Json -Compress) + ";"
   Set-Content (Join-Path $cache 'progress.js') $js
   if ($ready) { $readyAt = Get-Date; break }
-  Keep-AnimationOnTop
+  KeepAnimationOnTop
   Start-Sleep -Milliseconds 500
 }
 if (-not $readyAt) {
@@ -265,11 +270,11 @@ if (-not $readyAt) {
 $closeAt = $released.AddSeconds($(if ($Preview) { 29.5 } elseif ($ikiryo) { 34 } else { 27.5 }) - ($skipMs / 1000))
 if ($readyAt.AddSeconds(11) -gt $closeAt) { $closeAt = $readyAt.AddSeconds(11) }
 while ((Get-Date) -lt $closeAt -and -not $p.HasExited) {
-  Keep-AnimationOnTop
+  KeepAnimationOnTop
   Start-Sleep -Milliseconds 500
 }
 # Minimise apps as the animation closes, so the wallpaper
   # reveal lands on a clean desktop instead of the tabs.
   try { [IkiryoWin]::MinimizeOthers([int]$p.Id) } catch {}
-  if (-not $p.HasExited) { Stop-Animation $p }
-Restore-Toasts
+  if (-not $p.HasExited) { StopAnimation $p }
+RestoreToasts

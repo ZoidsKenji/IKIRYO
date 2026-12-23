@@ -29,13 +29,13 @@ or built without an image.
 
 - `index.html` - the animation
 - `live.html` - drift-only layer, if used as a live wallpaper
-- `play.ps1` - launcher: opens the app's own black fullscreen
+- `Play.ps1` - launcher: opens the app's own black fullscreen
   window first so the desktop is never seen, detects brand and
   wallpaper, then releases the animation inside it and closes it
   when the sequence finishes. Toasts are muted while it plays and
   the animation is kept on top, so startup apps popping dialogs
   wait underneath until it ends
-- `install.ps1` - creates the `AsciiStartup` and `AsciiUnlock`
+- `Install.ps1` - creates the `AsciiStartup` and `AsciiUnlock`
   scheduled tasks
 - `logos/` - brand logo images the ASCII is sampled from
 

@@ -11,7 +11,7 @@ use std::process::Command;
 struct Settings {
     startup: bool,
     unlock: bool,
-    #[serde(default = "default_true")]
+    #[serde(default = "DefaultTrue")]
     ikiryo_boot: bool,
     #[serde(default)]
     skip_brand: bool,
@@ -22,11 +22,12 @@ struct Settings {
     wall_data: Option<String>,
 }
 
-fn default_true() -> bool { true }
+fn DefaultTrue() -> bool { true }
 
 /// The exe sits next to the core/ folder in the release. Accept that
 /// layout, plus running it from inside core/ while developing.
-fn anim_dir() -> Result<PathBuf, String> {
+fn AnimDir() -> Result<PathBuf, String>
+{
     let exe = std::env::current_exe().map_err(|e| e.to_string())?;
     let here = exe.parent().ok_or("no exe folder")?.to_path_buf();
     let mut candidates = vec![
@@ -41,14 +42,15 @@ fn anim_dir() -> Result<PathBuf, String> {
         candidates.push(cwd.join("..").join("ascii-startup-wallpaper"));
     }
     for c in candidates {
-        if c.join("play.ps1").exists() {
+        if c.join("Play.ps1").exists() {
             return Ok(c.canonicalize().unwrap_or(c));
         }
     }
     Err("ascii-startup-wallpaper folder not found next to the app".into())
 }
 
-fn powershell(script: &str) -> Result<String, String> {
+fn PowerShell(script: &str) -> Result<String, String>
+{
     let out = Command::new("powershell.exe")
         .creation_flags(0x0800_0000) // CREATE_NO_WINDOW: no console flash
         .args(["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", script])
@@ -66,7 +68,8 @@ fn powershell(script: &str) -> Result<String, String> {
     }
 }
 
-fn write_data_url(dir: &PathBuf, name: &str, data: &Option<String>) -> Result<(), String> {
+fn WriteDataUrl(dir: &PathBuf, name: &str, data: &Option<String>) -> Result<(), String>
+{
     if let Some(d) = data {
         let b64 = d.split(',').nth(1).ok_or("bad image data")?;
         let bytes = STANDARD.decode(b64).map_err(|e| e.to_string())?;
@@ -76,8 +79,9 @@ fn write_data_url(dir: &PathBuf, name: &str, data: &Option<String>) -> Result<()
 }
 
 #[tauri::command]
-fn apply(settings: Settings) -> Result<String, String> {
-    let dir = anim_dir()?;
+fn apply(settings: Settings) -> Result<String, String>
+{
+    let dir = AnimDir()?;
     let rain = match settings.rain_density.as_str() {
         "low" | "high" => settings.rain_density.as_str(),
         _ => "mid",
@@ -101,16 +105,16 @@ fn apply(settings: Settings) -> Result<String, String> {
     )
     .map_err(|e| e.to_string())?;
     // Custom images: used by the animation when fetch/detect fails.
-    write_data_url(&dir.join("cache"), "custom-logo.png", &settings.logo_data)?;
-    write_data_url(&dir.join("cache"), "custom-wallpaper.jpg", &settings.wall_data)?;
-    let install = dir.join("install.ps1");
+    WriteDataUrl(&dir.join("cache"), "custom-logo.png", &settings.logo_data)?;
+    WriteDataUrl(&dir.join("cache"), "custom-wallpaper.jpg", &settings.wall_data)?;
+    let install = dir.join("Install.ps1");
     let script = format!(
         "& '{}' -Startup:${} -Unlock:${}",
         install.display(),
         settings.startup,
         settings.unlock
     );
-    let out = powershell(&script)?;
+    let out = PowerShell(&script)?;
     Ok(format!(
         "[ OK ] Applied. BOOTUP={} UNLOCK={} IKIRYO={} SKIP BRAND={} rain={} size={}%{}",
         settings.startup,
@@ -128,18 +132,20 @@ fn apply(settings: Settings) -> Result<String, String> {
 }
 
 #[tauri::command]
-fn uninstall() -> Result<String, String> {
-    powershell(
+fn uninstall() -> Result<String, String>
+{
+    PowerShell(
         "foreach($n in @('AsciiStartup','AsciiUnlock','AsciiBlackout','Cyberpunk-startup','Cyberpunk-unlock')){Unregister-ScheduledTask -TaskName $n -Confirm:$false -ErrorAction SilentlyContinue}; Remove-ItemProperty 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize' -Name StartupDelayInMSec -ErrorAction SilentlyContinue; '[ OK ] Scheduled tasks removed. Files kept.'",
     )
 }
 
 #[tauri::command]
-fn preview() -> Result<(), String> {
+fn preview() -> Result<(), String>
+{
     // Run the same launcher as a real startup, not the default browser:
-    // play.ps1 launches this exe with --play to show the animation.
+    // Play.ps1 launches this exe with --play to show the animation.
     // Spawn detached so the ~23s sequence does not block the app window.
-    let play = anim_dir()?.join("play.ps1");
+    let play = AnimDir()?.join("Play.ps1");
     Command::new("powershell.exe")
         .creation_flags(0x0800_0000) // CREATE_NO_WINDOW
         .args([
@@ -156,16 +162,18 @@ fn preview() -> Result<(), String> {
 }
 
 #[tauri::command]
-fn open_url(url: String) -> Result<(), String> {
+fn open_url(url: String) -> Result<(), String>
+{
     if !url.starts_with("https://github.com/")
     {
         return Err("link not allowed".into());
     }
-    powershell(&format!("Start-Process '{}'", url))?;
+    PowerShell(&format!("Start-Process '{}'", url))?;
     Ok(())
 }
 
-fn log_error(msg: &str) {
+fn LogError(msg: &str)
+{
     if let Ok(exe) = std::env::current_exe() {
         if let Some(dir) = exe.parent() {
             let _ = std::fs::write(dir.join("anim-error.log"), msg);
@@ -173,8 +181,9 @@ fn log_error(msg: &str) {
     }
 }
 
-fn start_animation(app: &tauri::App, mode: &str, preview: bool) -> Result<(), String> {
-    let dir = anim_dir()?;
+fn StartAnimation(app: &tauri::App, mode: &str, preview: bool) -> Result<(), String>
+{
+    let dir = AnimDir()?;
     let path = dir.join("index.html");
     let full = path.to_string_lossy().into_owned();
     let clean = full.strip_prefix(r"\\?\").unwrap_or(&full);
@@ -194,7 +203,8 @@ fn start_animation(app: &tauri::App, mode: &str, preview: bool) -> Result<(), St
     Ok(())
 }
 
-fn main() {
+fn main()
+{
     let args: Vec<String> = std::env::args().collect();
     let play_mode = args.windows(2).find(|w| w[0] == "--play").map(|w| w[1].clone());
     let preview_flag = args.iter().any(|a| a == "--preview");
@@ -204,8 +214,8 @@ fn main() {
             use tauri::Manager;
             match &play_mode {
                 Some(mode) => {
-                    if let Err(e) = start_animation(app, mode, preview_flag) {
-                        log_error(&e);
+                    if let Err(e) = StartAnimation(app, mode, preview_flag) {
+                        LogError(&e);
                     }
                 }
                 None => {

@@ -29,13 +29,13 @@ button:hover,.filebtn:hover{background:#ff2a9d;box-shadow:0 0 14px #ff2a9d}
 #logosize{-webkit-appearance:none;appearance:none;width:240px;height:6px;background:#000;border:1px solid #ff2a9d;vertical-align:middle;transition:transform .12s}
 #logosize::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:20px;background:#ff2a9d;box-shadow:0 0 10px #ff2a9d;clip-path:polygon(0 0,100% 0,100% 70%,70% 100%,0 100%);cursor:pointer}
 .pm{padding:4px 12px}
-/* hold buttons: fill inside the button, label above the fill */
-.hold{position:relative;overflow:hidden;min-width:230px;background:linear-gradient(90deg,#141338,#141338)}
-.hold .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,42,157,.65);pointer-events:none}
-.hold .lbl{position:relative;z-index:1;pointer-events:none}
+/* Hold buttons: fill inside the button, label above the fill */
+.Hold{position:relative;overflow:hidden;min-width:230px;background:linear-gradient(90deg,#141338,#141338)}
+.Hold .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,42,157,.65);pointer-events:none}
+.Hold .lbl{position:relative;z-index:1;pointer-events:none}
 .fname{color:#B9C8E8}
 a.link{color:#6ee7ff}
-.pbar{height:8px;border:1px solid #ff2a9d;background:#000;margin:4px 0 10px;min-width:230px}.pbar div{height:100%;width:0;background:#ff2a9d;box-shadow:0 0 10px #ff2a9d}input[type=color]{background:#141338;border:1px solid #ff2a9d;width:54px;height:28px;cursor:pointer;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)}.sect{font-weight:bold;color:#6ee7ff;letter-spacing:2px;margin:14px 0 4px;;padding-bottom:2px}.row{padding-bottom:6px}#log::-webkit-scrollbar{width:14px}.tabpage::-webkit-scrollbar{width:10px}#log::-webkit-scrollbar-thumb,.tabpage::-webkit-scrollbar-thumb{background:#ff2a9d}#log::-webkit-scrollbar-track,.tabpage::-webkit-scrollbar-track{background:#141338}body{color:#EAF7FF}.fname,#log{color:#B9C8E8}.panel{position:relative;z-index:1;background:rgba(0,0,0,.65)}.hold{background:#000}#bgascii{z-index:0!important}#bgascii{filter:brightness(.45) saturate(1.2)}.panel>*:not(#bgascii){position:relative;z-index:1}#main{container-type:inline-size}#bgascii{font-size:1.1cqi!important;transform:none!important}h1{background:linear-gradient(90deg,#8B7CF6,#FF2A9D,#6EE7FF);-webkit-background-clip:text;color:transparent}h1{font-size:42px}#bgascii{line-height:.75;letter-spacing:-1px;filter:brightness(.4)}@keyframes slideIn{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}</style></head>
+.pbar{height:8px;border:1px solid #ff2a9d;background:#000;margin:4px 0 10px;min-width:230px}.pbar div{height:100%;width:0;background:#ff2a9d;box-shadow:0 0 10px #ff2a9d}input[type=color]{background:#141338;border:1px solid #ff2a9d;width:54px;height:28px;cursor:pointer;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)}.sect{font-weight:bold;color:#6ee7ff;letter-spacing:2px;margin:14px 0 4px;;padding-bottom:2px}.row{padding-bottom:6px}#log::-webkit-scrollbar{width:14px}.tabpage::-webkit-scrollbar{width:10px}#log::-webkit-scrollbar-thumb,.tabpage::-webkit-scrollbar-thumb{background:#ff2a9d}#log::-webkit-scrollbar-track,.tabpage::-webkit-scrollbar-track{background:#141338}body{color:#EAF7FF}.fname,#log{color:#B9C8E8}.panel{position:relative;z-index:1;background:rgba(0,0,0,.65)}.Hold{background:#000}#bgascii{z-index:0!important}#bgascii{filter:brightness(.45) saturate(1.2)}.panel>*:not(#bgascii){position:relative;z-index:1}#main{container-type:inline-size}#bgascii{font-size:1.1cqi!important;transform:none!important}h1{background:linear-gradient(90deg,#8B7CF6,#FF2A9D,#6EE7FF);-webkit-background-clip:text;color:transparent}h1{font-size:42px}#bgascii{line-height:.75;letter-spacing:-1px;filter:brightness(.4)}@keyframes slideIn{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}</style></head>
 <body>
 <div id="shell">
   <div class="panel" id="side">
@@ -123,7 +123,7 @@ a.link{color:#6ee7ff}
     <div class="winbar" data-tauri-drag-region><button id="min" title="Minimise">_</button><button id="close" title="Close">X</button></div>
 
     <div class="tabpage" id="tab-home">
-      <div style="display:flex;align-items:center;gap:12px"><h1>IKIRYO//ASCII-STARTUP</h1></div><div style="color:#B9C8E8;font-size:12px;margin-bottom:8px">ASCII startup &amp; home screen animation — customise, preview, hold APPLY.</div>
+      <div style="display:flex;align-items:center;gap:12px"><h1>IKIRYO//ASCII-STARTUP</h1></div><div style="color:#B9C8E8;font-size:12px;margin-bottom:8px">ASCII startup &amp; home screen animation — customise, preview, Hold APPLY.</div>
       <div class="sect">IMAGE//</div><div class="row">[ STARTUP SCREEN ]
         <label class="filebtn">ADD IMAGE<input type="file" id="logo" accept="image/*" hidden></label>
         <span class="fname" id="logoname">auto-detected brand / boot image</span></div>
@@ -133,13 +133,13 @@ a.link{color:#6ee7ff}
       <div style="height:10px"></div><div class="sect">OPTIONS//</div><div class="row">[ PLAY ON ]
         <label class="tog"><input type="checkbox" id="startup" checked> BOOTUP</label>
         <label class="tog"><input type="checkbox" id="unlock" checked> UNLOCK</label></div>
-      <div style="height:10px"></div><div class="row">[ ANIMATION ] <label class="tog"><input type="checkbox" id="ikiryoBoot" checked> IKIRYO BOOT</label> <label class="tog"><input type="checkbox" id="skipBrand"> SKIP BRAND</label></div><div class="sect">EFFECTS//</div><div class="row">[ TERMINAL TEXT COLOUR ] <input type="color" id="termcolor" value="#505050"></div><div class="row">[ ASCII RAIN DENSITY ]
+      <div style="height:10px"></div><div class="row">[ ANIMATION ] <label class="tog"><input type="checkbox" id="ikiryoBoot" checked> IKIRYO BOOT</label> <label class="tog"><input type="checkbox" id="skipBrand"> skipBrand BRAND</label></div><div class="sect">EFFECTS//</div><div class="row">[ TERMINAL TEXT COLOUR ] <input type="color" id="termcolor" value="#505050"></div><div class="row">[ ASCII RAIN DENSITY ]
         <span class="pill" id="pill"><span class="glide" id="glide"></span><button data-v="low">LOW</button><button data-v="mid">MID</button><button data-v="high">HIGH</button></span></div>
       <div style="height:10px"></div><div class="sect">SCALE//</div><div class="row">[ STARTUP IMAGE SIZE ]
         <button class="pm" id="szminus">-</button><input type="range" id="logosize" min="40" max="100" step="1" value="100"><button class="pm" id="szplus">+</button>
         <span id="logosizev">100%</span></div>
-      <div style="height:10px"></div><button id="preview">[ PREVIEW ]</button>
-      <button id="apply" class="hold"><span class="fill" id="bar"></span><span class="lbl">[ HOLD TO APPLY ]</span></button><div class="pbar"><div id="bar2"></div></div>
+      <div style="height:10px"></div><button id="preview">[ preview ]</button>
+      <button id="apply" class="Hold"><span class="fill" id="bar"></span><span class="lbl">[ HOLD TO APPLY ]</span></button><div class="pbar"><div id="bar2"></div></div>
       <pre id="log"></pre>
     </div>
 
@@ -152,101 +152,284 @@ a.link{color:#6ee7ff}
     <div class="tabpage" id="tab-uninstall" style="display:none">
       <h1>UNINSTALL</h1>
       <div class="row">Removes the BOOTUP and UNLOCK scheduled tasks. Your files stay.</div>
-      <button id="uninstall" class="hold"><span class="fill" id="ubar"></span><span class="lbl">[ HOLD TO UNINSTALL ]</span></button><div class="pbar"><div id="ubar2"></div></div>
+      <button id="uninstall" class="Hold"><span class="fill" id="ubar"></span><span class="lbl">[ HOLD TO UNINSTALL ]</span></button><div class="pbar"><div id="ubar2"></div></div>
       <pre id="ulog" style="color:#B9C8E8;white-space:pre-wrap"></pre>
     </div>
   </div>
 </div>
 <script>
-const $=id=>document.getElementById(id);
-const log=m=>{$('log').textContent+=m+'\n';};
-const ulog=m=>{$('ulog').textContent+=m+'\n';};
-const hasTauri=()=>!!window.__TAURI__?.core?.invoke;
-const invoke=(cmd,args)=>window.__TAURI__.core.invoke(cmd,args);
-let rain='mid',logoData=null,wallData=null;
+const $ = id => document.getElementById(id);
+const log = m =>
+{
+  $('log').textContent += m + '\n';
+};
+const ulog = m =>
+{
+  $('ulog').textContent += m + '\n';
+};
+const hasTauri = () => !!window.__TAURI__?.core?.invoke;
+const invoke = (cmd, args) => window.__TAURI__.core.invoke(cmd, args);
+let rain = 'mid',
+  logoData = null,
+  wallData = null;
 
 // tabs: fixed shell height, pages flex to HOME height
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));
-  ['home','links','uninstall'].forEach(t=>$('tab-'+t).style.display=t===b.dataset.t?'block':'none');
-  moveGlide();
+document.querySelectorAll('.tab').forEach(b => b.onclick = () =>
+{
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
+  ['home', 'links', 'uninstall'].forEach(t => $('tab-' + t).style.display = t === b.dataset.t ? 'block' : 'none');
+  MoveGlide();
 });
 
 // minimise / close (visible on every tab)
-$('min').onclick=()=>window.__TAURI__?.window?.getCurrentWindow().minimize();
-$('close').onclick=()=>window.__TAURI__?.window?.getCurrentWindow().close();
+$('min').onclick = () => window.__TAURI__?.window?.getCurrentWindow().minimize();
+$('close').onclick = () => window.__TAURI__?.window?.getCurrentWindow().close();
 
 // custom images (used when fetch/detect fails)
-function readImage(input,nameEl,set){
-  input.onchange=()=>{const f=input.files[0];if(!f)return;
-    const r=new FileReader();r.onload=()=>{set(r.result);nameEl.textContent=f.name;};r.readAsDataURL(f);};
+
+function ReadImage(input, nameEl, set)
+{
+  input.onchange = () =>
+  {
+    const f = input.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = () =>
+    {
+      set(r.result);
+      nameEl.textContent = f.name;
+    };
+    r.readAsDataURL(f);
+  };
 }
-readImage($('logo'),$('logoname'),v=>logoData=v);
-readImage($('wall'),$('wallname'),v=>wallData=v);
+ReadImage($('logo'), $('logoname'), v => logoData = v);
+ReadImage($('wall'), $('wallname'), v => wallData = v);
 
 // rain density pill glide
-function moveGlide(){
-  const b=document.querySelector('#pill button[data-v="'+rain+'"]'),g=$('glide');
-  if(b&&g){g.style.left=b.offsetLeft+'px';g.style.width=b.offsetWidth+'px';}
+
+function MoveGlide()
+{
+  const b = document.querySelector('#pill button[data-v="' + rain + '"]'),
+    g = $('glide');
+  if (b && g)
+  {
+    g.style.left = b.offsetLeft + 'px';
+    g.style.width = b.offsetWidth + 'px';
+  }
 }
-document.querySelectorAll('#pill button').forEach(b=>b.onclick=()=>{rain=b.dataset.v;moveGlide();save();});
-addEventListener('resize',moveGlide);
+document.querySelectorAll('#pill button').forEach(b => b.onclick = () =>
+{
+  rain = b.dataset.v;
+  MoveGlide();
+  Save();
+});
+addEventListener('resize', MoveGlide);
 
 // startup screen size: - / + precise
-const ls=$('logosize');
-function showSize(){$('logosizev').textContent=ls.value+'%';}
-ls.addEventListener('input',()=>{showSize();save();});
-$('szminus').onclick=()=>{ls.value=Math.max(40,+ls.value-1);ls.dispatchEvent(new Event('input'));};
-$('szplus').onclick=()=>{ls.value=Math.min(100,+ls.value+1);ls.dispatchEvent(new Event('input'));};
+const ls = $('logosize');
+
+function ShowSize()
+{
+  $('logosizev').textContent = ls.value + '%';
+}
+ls.addEventListener('input', () =>
+{
+  ShowSize();
+  Save();
+});
+$('szminus').onclick = () =>
+{
+  ls.value = Math.max(40, +ls.value - 1);
+  ls.dispatchEvent(new Event('input'));
+};
+$('szplus').onclick = () =>
+{
+  ls.value = Math.min(100, +ls.value + 1);
+  ls.dispatchEvent(new Event('input'));
+};
 
 // persist settings in the app
-function save(){try{localStorage.setItem('ascii-boot',JSON.stringify({
-  startup:$('startup').checked,unlock:$('unlock').checked,ikiryoBoot:$('ikiryoBoot').checked,skipBrand:$('skipBrand').checked,rain,size:+ls.value,termcolor:$('termcolor').value}));}catch(e){}}
-function load(){try{const s=JSON.parse(localStorage.getItem('ascii-boot')||'null');if(!s)return;
-  $('startup').checked=!!s.startup;$('unlock').checked=!!s.unlock;$('ikiryoBoot').checked=s.ikiryoBoot!==false;$('skipBrand').checked=!!s.skipBrand;
-  if(['low','mid','high'].includes(s.rain))rain=s.rain;
-  if(s.size)ls.value=s.size;
-  if(/^#[0-9a-f]{6}$/i.test(s.termcolor||''))$('termcolor').value=(s.termcolor.toLowerCase()==='#ff2a6d'?'#ff2a9d':s.termcolor);}catch(e){}}
-['startup','unlock','ikiryoBoot','skipBrand','termcolor'].forEach(id=>$(id).onchange=save);
-load();showSize();requestAnimationFrame(moveGlide);
 
-// hold-to-confirm with fill inside the button
-function hold(btn,fill,bar,done){
-  let timer=null,p=0;
-  const setW=w=>{fill.style.width=w;bar.style.width=w;};
-  const stop=()=>{clearInterval(timer);timer=null;if(p<100)setW('0');p=0;};
-  btn.addEventListener('pointerdown',e=>{e.preventDefault();p=0;setW('0');
-    timer=setInterval(()=>{p+=4;setW(Math.min(100,p)+'%');
-      if(p>=100){clearInterval(timer);timer=null;done();setTimeout(()=>setW('0'),600);}},50);});
-  ['pointerup','pointerleave','pointercancel'].forEach(ev=>btn.addEventListener(ev,stop));
+function Save()
+{
+  try
+  {
+    localStorage.setItem('ascii-boot', JSON.stringify(
+    {
+      startup: $('startup').checked,
+      unlock: $('unlock').checked,
+      ikiryoBoot: $('ikiryoBoot').checked,
+      skipBrand: $('skipBrand').checked,
+      rain,
+      size: +ls.value,
+      termcolor: $('termcolor').value
+    }));
+  }
+  catch (e)
+  {}
 }
-hold($('apply'),$('bar'),$('bar2'),async()=>{
+
+function Load()
+{
+  try
+  {
+    const s = JSON.parse(localStorage.getItem('ascii-boot') || 'null');
+    if (!s) return;
+    $('startup').checked = !!s.startup;
+    $('unlock').checked = !!s.unlock;
+    $('ikiryoBoot').checked = s.ikiryoBoot !== false;
+    $('skipBrand').checked = !!s.skipBrand;
+    if (['low', 'mid', 'high'].includes(s.rain)) rain = s.rain;
+    if (s.size) ls.value = s.size;
+    if (/^#[0-9a-f]{6}$/i.test(s.termcolor || '')) $('termcolor').value = (s.termcolor.toLowerCase() === '#ff2a6d' ? '#ff2a9d' : s.termcolor);
+  }
+  catch (e)
+  {}
+}
+['startup', 'unlock', 'ikiryoBoot', 'skipBrand', 'termcolor'].forEach(id => $(id).onchange = Save);
+Load();
+ShowSize();
+requestAnimationFrame(MoveGlide);
+
+// Hold-to-confirm with fill inside the button
+
+function Hold(btn, fill, bar, done)
+{
+  let timer = null,
+    p = 0;
+  const setW = w =>
+  {
+    fill.style.width = w;
+    bar.style.width = w;
+  };
+  const stop = () =>
+  {
+    clearInterval(timer);
+    timer = null;
+    if (p < 100) setW('0');
+    p = 0;
+  };
+  btn.addEventListener('pointerdown', e =>
+  {
+    e.preventDefault();
+    p = 0;
+    setW('0');
+    timer = setInterval(() =>
+    {
+      p += 4;
+      setW(Math.min(100, p) + '%');
+      if (p >= 100)
+      {
+        clearInterval(timer);
+        timer = null;
+        done();
+        setTimeout(() => setW('0'), 600);
+      }
+    }, 50);
+  });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => btn.addEventListener(ev, stop));
+}
+Hold($('apply'), $('bar'), $('bar2'), async () =>
+{
   log('[....] Applying...');
-  const settings={startup:$('startup').checked,unlock:$('unlock').checked,ikiryoBoot:$('ikiryoBoot').checked,skipBrand:$('skipBrand').checked,
-    rainDensity:rain,logoSize:+ls.value,terminalColor:$('termcolor').value,logoData,wallData};
-  try{
-    if(!hasTauri())throw new Error('open IKIRYO-ASCII-STARTUP.exe to apply (browser preview cannot run PowerShell)');
-    log(await invoke('apply',{settings}));
-  }catch(e){log('[FAIL] '+(e.message||e));}
+  const settings = {
+    startup: $('startup').checked,
+    unlock: $('unlock').checked,
+    ikiryoBoot: $('ikiryoBoot').checked,
+    skipBrand: $('skipBrand').checked,
+    rainDensity: rain,
+    logoSize: +ls.value,
+    terminalColor: $('termcolor').value,
+    logoData,
+    wallData
+  };
+  try
+  {
+    if (!hasTauri()) throw new Error('open IKIRYO-ASCII-STARTUP.exe to apply (browser preview cannot run PowerShell)');
+    log(await invoke('apply',
+    {
+      settings
+    }));
+  }
+  catch (e)
+  {
+    log('[FAIL] ' + (e.message || e));
+  }
 });
-hold($('uninstall'),$('ubar'),$('ubar2'),async()=>{
+Hold($('uninstall'), $('ubar'), $('ubar2'), async () =>
+{
   ulog('[....] Uninstalling...');
-  try{
-    if(!hasTauri())throw new Error('open IKIRYO-ASCII-STARTUP.exe to uninstall (browser preview cannot run PowerShell)');
+  try
+  {
+    if (!hasTauri()) throw new Error('open IKIRYO-ASCII-STARTUP.exe to uninstall (browser preview cannot run PowerShell)');
     ulog(await invoke('uninstall'));
-  }catch(e){ulog('[FAIL] '+(e.message||e));}
+  }
+  catch (e)
+  {
+    ulog('[FAIL] ' + (e.message || e));
+  }
 });
 
-$('preview').onclick=async()=>{
-  if(!hasTauri()){log('[FAIL] open IKIRYO-ASCII-STARTUP.exe to preview');return;}
-  try{log('[....] Preview: running play.ps1 -Mode startup');await invoke('preview');}
-  catch(e){log('[FAIL] preview: '+(e.message||e));}
+$('preview').onclick = async () =>
+{
+  if (!hasTauri())
+  {
+    log('[FAIL] open IKIRYO-ASCII-STARTUP.exe to preview');
+    return;
+  }
+  try
+  {
+    log('[....] Preview: running Play.ps1 -Mode startup');
+    await invoke('preview');
+  }
+  catch (e)
+  {
+    log('[FAIL] preview: ' + (e.message || e));
+  }
 };
-document.querySelectorAll('.ext').forEach(b=>b.onclick=async()=>{
-  if(!hasTauri()){log('[FAIL] open IKIRYO-ASCII-STARTUP.exe to open links');return;}
-  try{await invoke('open_url',{url:b.dataset.url});}
-  catch(e){log('[FAIL] link: '+(e.message||e));}
+document.querySelectorAll('.ext').forEach(b => b.onclick = async () =>
+{
+  if (!hasTauri())
+  {
+    log('[FAIL] open IKIRYO-ASCII-STARTUP.exe to open links');
+    return;
+  }
+  try
+  {
+    await invoke('open_url',
+    {
+      url: b.dataset.url
+    });
+  }
+  catch (e)
+  {
+    log('[FAIL] link: ' + (e.message || e));
+  }
 });
 </script>
-<script>function fitBg(){const p=document.getElementById('main'),b=document.getElementById('bgascii');if(!p||!b)return;const s=Math.min(p.clientWidth/b.scrollWidth,p.clientHeight/b.scrollHeight);b.style.transform=`scale(${s})`;b.style.transformOrigin='top left'}addEventListener('resize',fitBg);fitBg();</script><script>new ResizeObserver(()=>fitBg()).observe(document.getElementById('main'));</script><script>let lastTab=0;document.querySelectorAll('.tab').forEach((b,i)=>b.addEventListener('click',()=>{const p=document.getElementById('main');p.style.animation='none';void p.offsetWidth;p.style.animation=(i>lastTab?'slideUp':'slideDown')+' .45s ease-out';lastTab=i}))</script><style>@keyframes slideUp{from{transform:translateY(60px);opacity:0}}@keyframes slideDown{from{transform:translateY(-60px);opacity:0}}</style>
+<script>
+function FitBg()
+{
+  const p = document.getElementById('main'),
+    b = document.getElementById('bgascii');
+  if (!p || !b) return;
+  const s = Math.min(p.clientWidth / b.scrollWidth, p.clientHeight / b.scrollHeight);
+  b.style.transform = `scale(${s})`;
+  b.style.transformOrigin = 'top left'
+}
+addEventListener('resize', FitBg);
+FitBg();
+</script><script>
+new ResizeObserver(() => FitBg()).observe(document.getElementById('main'));
+</script><script>
+let lastTab = 0;
+document.querySelectorAll('.tab').forEach((b, i) => b.addEventListener('click', () =>
+{
+  const p = document.getElementById('main');
+  p.style.animation = 'none';
+  void p.offsetWidth;
+  p.style.animation = (i > lastTab ? 'slideUp' : 'slideDown') + ' .45s ease-out';
+  lastTab = i
+}))
+</script><style>@keyframes slideUp{from{transform:translateY(60px);opacity:0}}@keyframes slideDown{from{transform:translateY(-60px);opacity:0}}</style>
 </body></html>
