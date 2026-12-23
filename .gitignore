@@ -24,3 +24,6 @@ rustc-ice-*.txt
 
 core/ascii-startup-wallpaper/cache/*
 !core/ascii-startup-wallpaper/cache/.gitkeep
+
+IKIRYO-ASCII-STARTUP/IKIRYO-ASCII-STARTUP.exe
+**/src-tauri/gen/
