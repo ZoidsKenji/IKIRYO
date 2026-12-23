@@ -144,7 +144,7 @@ if (-not $brandOk) {
 
 # Reset progress before release, so a stale BOOT_READY from the last
 # run can never make this run skip straight to the end.
-if ($Mode -eq 'startup') {
+if ($Mode -in 'startup','unlock') {
   Set-Content (Join-Path $cache 'progress.js') 'window.BOOT_READY=false;window.BOOT_LINES=["[    0.000000] Booting system ...","[    0.012483] ACPI: firmware tables loaded","[ .... ] Starting kernel ...","[ .... ] Starting display driver ...","[ .... ] Starting audio ...","[ .... ] Starting network ...","[ .... ] Starting user profile ...","[ .... ] Starting desktop shell ...","[ .... ] Starting startup apps ..."];'
 }
 
@@ -192,6 +192,10 @@ public static class IkiryoWin {
       var c = new System.Text.StringBuilder(64); GetClassName(h, c, 64);
       var cls = c.ToString();
       if (cls == "Shell_TrayWnd" || cls == "Shell_SecondaryTrayWnd" || cls == "Progman" || cls == "WorkerW") return true;
+      try {
+        var name = System.Diagnostics.Process.GetProcessById((int)pid).ProcessName;
+        if (name.StartsWith("Rainmeter", StringComparison.OrdinalIgnoreCase)) return true;
+      } catch {}
       ShowWindow(h, 6); // SW_MINIMIZE
       return true;
     }, IntPtr.Zero);
@@ -215,21 +219,6 @@ try {
   $skip = $cfgText -match '"skipBrand"\s*:\s*true'
 } catch {}
 $skipMs = if ($skip) { 6200 } else { 0 }
-if ($Mode -eq 'unlock') {
-  # Logo -> [ikiryo] -> rain drain -> blank -> wallpaper -> image.
-  # Full image ~19.4s, or ~25.6s with ikiryo boot; hold briefly.
-  $until = $released.AddMilliseconds($(if ($ikiryo) { 27400 } else { 21200 }) - $skipMs)
-  while ((Get-Date) -lt $until -and -not $p.HasExited) {
-    Keep-AnimationOnTop
-    Start-Sleep -Milliseconds 500
-  }
-  # Minimise apps as the animation closes, so the wallpaper
-  # reveal lands on a clean desktop instead of the tabs.
-  try { [IkiryoWin]::MinimizeOthers([int]$p.Id) } catch {}
-  if (-not $p.HasExited) { Stop-Animation $p }
-  Restore-Toasts
-  exit
-}
 
 # Startup: terminal lines are real checks. The animation always plays
 # its full sequence; the wallpaper build only finishes once the shell
